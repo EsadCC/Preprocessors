@@ -1,0 +1,27 @@
+@import "tokens";
+@import "mixins";
+
+@for $i from 1 through 6 {
+  .u-mb-#{$i} {
+    margin-bottom: $space * $i;
+  }
+}
+
+@each $name, $size in $breakpoints {
+  .u-hide-#{$name} {
+    @media (max-width: $size) {
+      display: none !important;
+    }
+  }
+}
+
+// @while: nog een simpele helper-set
+$j: 1;
+@while $j <= 6 {
+  .u-p-#{$j} {
+    padding: $space * $j;
+  }
+
+  $j: $j + 1;
+}
+

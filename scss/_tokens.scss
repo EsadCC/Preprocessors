@@ -1,0 +1,32 @@
+$font: (
+  family: (system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif),
+  mono: ("Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace),
+  base-size: 16px,
+);
+
+$colors: (
+  text: #14233a,
+  bg: #f3f7fb,
+  header: #9fc5da,
+  footer: #dbe9f6,
+  surface: #ffffff,
+  border: #dde5f0,
+  primary: #215a96,
+  black: #000000,
+  white: #ffffff,
+);
+
+$space: 8px;
+$radius: 8px;
+$container: 1100px;
+
+$breakpoints: (
+  tablet: 768px,
+  mobile: 480px,
+);
+
+$shadow: (
+  none: none,
+  sm: 0 1px 2px rgba(0, 0, 0, 0.08),
+  md: 0 8px 20px rgba(0, 0, 0, 0.12),
+);

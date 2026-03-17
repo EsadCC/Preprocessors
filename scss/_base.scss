@@ -1,0 +1,51 @@
+@import "tokens";
+@import "mixins";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: map-get($font, family);
+  font-size: map-get($font, base-size);
+  background-color: map-get($colors, bg);
+  color: map-get($colors, text);
+  line-height: 1.6;
+}
+
+#skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: map-get($colors, black);
+  color: map-get($colors, white);
+  padding: $space $space * 1.5;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+main {
+  max-width: $container;
+  margin: 0 auto;
+  padding: $space * 5 $space * 2.5;
+}
+
+section {
+  margin-bottom: $space * 7.5;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: $space * 2.5;
+  border-bottom: 2px solid map-get($colors, header);
+  padding-bottom: $space;
+}
+

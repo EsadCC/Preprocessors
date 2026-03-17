@@ -1,0 +1,123 @@
+@import "tokens";
+@import "mixins";
+
+%card {
+  background-color: map-get($colors, surface);
+  border: 1px solid map-get($colors, border);
+  border-radius: $radius;
+  padding: $space * 2.5;
+  @include elevation(sm);
+}
+
+header {
+  background-color: map-get($colors, header);
+  padding: $space * 2.5;
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space * 5;
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: $space * 2;
+    }
+
+    a {
+      color: map-get($colors, text);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba(33, 90, 150, 0.35);
+        outline-offset: 3px;
+        border-radius: $radius * 0.5;
+      }
+    }
+  }
+
+  .hero {
+    padding: $space * 5 0;
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: $space;
+    }
+  }
+}
+
+.projecten-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space * 2.5;
+  margin-bottom: 0;
+
+  article {
+    @extend %card;
+  }
+}
+
+.skills-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space * 2;
+  margin-bottom: 0;
+
+  article {
+    @extend %card;
+    flex: 1 1 180px;
+  }
+}
+
+.contact-links {
+  display: flex;
+  gap: $space * 1.5;
+  margin-top: $space * 2;
+  margin-bottom: 0;
+
+  a {
+    background-color: map-get($colors, primary);
+    color: map-get($colors, white);
+    padding: $space * 1.25 $space * 2.5;
+    border-radius: $radius * 0.75;
+    text-decoration: none;
+    transition: transform 120ms ease, filter 120ms ease;
+
+    &:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    &.is-secondary {
+      background-color: darken(map-get($colors, primary), 12%);
+    }
+  }
+}
+
+footer {
+  background-color: map-get($colors, footer);
+  text-align: center;
+  padding: $space * 2.5;
+  border-top: 1px solid map-get($colors, header);
+}
+
+@include mq(tablet) {
+  .projecten-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header nav ul {
+    display: none;
+  }
+}
+

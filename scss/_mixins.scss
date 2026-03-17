@@ -1,0 +1,25 @@
+@import "tokens";
+
+@mixin mq($key) {
+  $size: map-get($breakpoints, $key);
+  @if $size {
+    @media (max-width: $size) {
+      @content;
+    }
+  } @else {
+    @media (max-width: 99999px) {
+      @content;
+    }
+  }
+}
+
+@mixin elevation($level) {
+  @if $level == sm {
+    box-shadow: map-get($shadow, sm);
+  } @elseif $level == md {
+    box-shadow: map-get($shadow, md);
+  } @else {
+    box-shadow: map-get($shadow, none);
+  }
+}
+
